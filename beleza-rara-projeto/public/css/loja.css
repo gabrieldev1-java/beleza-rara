@@ -1,0 +1,188 @@
+body { font-family: Georgia, 'Times New Roman', serif; }
+
+/* ---------- Topo ---------- */
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--bd);
+  background: var(--card);
+}
+
+.topo h1 { margin: 0; font-size: 1.5rem; color: var(--ac); }
+
+.btn-carrinho {
+  background: var(--ac);
+  color: var(--ac-tx);
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 16px;
+}
+
+.hero { padding: 35px 20px; text-align: center; }
+.hero h2 { margin: 0 0 8px; font-size: 1.8rem; }
+.hero p { margin: 0; color: var(--mut); }
+
+/* ---------- Catálogo ---------- */
+.categorias {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0 20px 15px;
+}
+
+.chip {
+  border: 1px solid var(--bd);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 7px 15px;
+}
+
+.chip.on { background: var(--ac); color: var(--ac-tx); border-color: var(--ac); }
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 18px;
+  padding: 10px 20px 40px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.vazio { text-align: center; color: var(--mut); padding: 30px; grid-column: 1 / -1; }
+
+.produto {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.produto-img {
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ac2);
+  font-size: 3rem;
+}
+
+.produto-img img { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
+
+.produto-info { padding: 14px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+.produto-info h3 { margin: 0; font-size: 1rem; }
+.preco { color: var(--ac); font-weight: bold; font-size: 1.1rem; }
+.produto-info .btn { margin-top: auto; }
+
+/* ---------- Gaveta (carrinho + checkout) ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 4;
+}
+
+.gaveta {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(420px, 100%);
+  background: var(--card);
+  border-left: 1px solid var(--bd);
+  transform: translateX(100%);
+  transition: transform 0.25s;
+  padding: 20px;
+  overflow-y: auto;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gaveta.aberta { transform: translateX(0); }
+
+.gaveta-topo { display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; }
+.fechar { background: none; border: 0; font-size: 1.6rem; line-height: 1; }
+
+.painel { display: flex; flex-direction: column; gap: 12px; }
+.painel h3 { margin: 6px 0 0; font-size: 1rem; }
+
+.etapas {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.8rem;
+  color: var(--mut);
+}
+
+.etapas li { flex: 1; text-align: center; padding-bottom: 6px; border-bottom: 3px solid var(--bd); }
+.etapas li.feita, .etapas li.ativa { border-color: var(--ac); }
+.etapas li.ativa { color: var(--tx); font-weight: bold; }
+
+.linha { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.linha-cupom { display: flex; gap: 8px; }
+.linha-cupom input { flex: 1; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+.qtd { display: flex; align-items: center; gap: 8px; }
+.qtd button {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--bd);
+  background: var(--bg);
+}
+
+/* ---------- Resumo de valores ---------- */
+.resumo { margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.92rem; }
+.resumo > div { display: flex; justify-content: space-between; }
+.resumo dt, .resumo dd { margin: 0; }
+.resumo .desc dd { color: var(--ok); }
+.resumo .total { font-size: 1.25rem; font-weight: bold; color: var(--ac); border-top: 1px solid var(--bd); padding-top: 8px; margin-top: 4px; }
+.dica { margin: 0; font-size: 0.85rem; color: var(--ok); }
+
+/* ---------- Pagamento ---------- */
+.metodos { display: flex; flex-direction: column; gap: 8px; }
+
+.metodo {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.metodo input { width: auto; accent-color: var(--ac); }
+.metodo span { display: flex; flex-direction: column; }
+.metodo:has(input:checked) { border-color: var(--ac); background: var(--ac2); }
+
+fieldset.cartao { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+fieldset.cartao[disabled] { display: none; }
+
+.pix { align-items: center; text-align: center; }
+.pix-qr { width: 220px; max-width: 100%; background: #fff; border-radius: 10px; padding: 6px; }
+.pix-qr svg { width: 100%; height: auto; display: block; }
+.pix textarea { height: 90px; font-size: 0.75rem; resize: none; word-break: break-all; }
+.pix .btn, .pix .btn-sec { width: 100%; }
+
+.sucesso { text-align: center; align-items: center; }
+.sucesso .icone { font-size: 3rem; }
+
+.msg { min-height: 1.2em; margin: 0; }
+
+@media (max-width: 500px) {
+  .topo { padding: 14px; }
+  .hero h2 { font-size: 1.4rem; }
+  .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 10px; }
+  .produto-img { height: 145px; }
+}

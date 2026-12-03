@@ -1,0 +1,89 @@
+/* Estilos compartilhados entre a loja e o painel admin */
+:root {
+  --bg: #fbf6f2;
+  --card: #ffffff;
+  --tx: #2b1d24;
+  --mut: #7a6670;
+  --ac: #8e2f5a;
+  --ac-tx: #ffffff;
+  --ac2: #f3dde8;
+  --bd: #ead9e0;
+  --erro: #c0392b;
+  --ok: #2e7d52;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1217;
+    --card: #261a21;
+    --tx: #f5e9ee;
+    --mut: #b49aa6;
+    --ac: #e07aa8;
+    --ac-tx: #1a1217;
+    --ac2: #3a2530;
+    --bd: #3d2a34;
+    --erro: #ff8a7a;
+    --ok: #6fcf97;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--tx);
+}
+
+[hidden] { display: none !important; }
+
+button, input, select, textarea {
+  font: inherit;
+  color: var(--tx);
+}
+
+button { cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 2px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.btn {
+  background: var(--ac);
+  color: var(--ac-tx);
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 16px;
+}
+
+.btn:hover:not(:disabled) { opacity: 0.9; }
+
+.btn-sec {
+  background: transparent;
+  color: var(--tx);
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  padding: 10px 16px;
+}
+
+.btn-link {
+  background: none;
+  border: 0;
+  color: var(--mut);
+  padding: 6px;
+  text-decoration: underline;
+}
+
+.small { color: var(--mut); font-size: 0.85rem; }
+.erro  { color: var(--erro); }
+.ok    { color: var(--ok); }

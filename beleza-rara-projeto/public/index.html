@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beleza Rara | Cosméticos</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/loja.css">
+</head>
+<body>
+
+  <header class="topo">
+    <h1>🌿 Beleza Rara</h1>
+    <button class="btn-carrinho" data-acao="abrir-carrinho">
+      Carrinho (<span id="contador">0</span>)
+    </button>
+  </header>
+
+  <section class="hero">
+    <h2>Cuidado de verdade para seus fios</h2>
+    <p>Frete grátis acima de R$ 150 · Pix com 5% de desconto · Cartão em até 3x sem juros</p>
+  </section>
+
+  <nav class="categorias" id="categorias" aria-label="Categorias"></nav>
+
+  <main class="grade" id="grade">
+    <p class="vazio">Carregando produtos...</p>
+  </main>
+
+  <!-- ========== CARRINHO E CHECKOUT ========== -->
+  <div class="overlay" id="overlay" data-acao="fechar-carrinho" hidden></div>
+
+  <aside class="gaveta" id="gaveta" aria-label="Carrinho e pagamento" inert>
+
+    <div class="gaveta-topo">
+      <strong id="titulo-etapa">Seu carrinho</strong>
+      <button class="fechar" data-acao="fechar-carrinho" aria-label="Fechar">×</button>
+    </div>
+
+    <ol class="etapas" id="etapas">
+      <li data-etapa="carrinho">1. Carrinho</li>
+      <li data-etapa="entrega">2. Entrega</li>
+      <li data-etapa="pagamento">3. Pagamento</li>
+    </ol>
+
+    <!-- Etapa 1: carrinho -->
+    <section class="painel" data-painel="carrinho">
+      <div id="itens"></div>
+
+      <div class="linha-cupom">
+        <input id="cupom" placeholder="Cupom de desconto" autocomplete="off">
+        <button class="btn-sec" data-acao="aplicar-cupom">Aplicar</button>
+      </div>
+      <p class="small msg" id="msg-cupom"></p>
+
+      <dl class="resumo" id="resumo-carrinho"></dl>
+
+      <button class="btn" data-acao="ir-entrega">Continuar</button>
+      <p class="small erro msg" id="msg-carrinho" role="alert"></p>
+    </section>
+
+    <!-- Etapa 2: entrega -->
+    <section class="painel" data-painel="entrega" hidden>
+      <form class="painel" id="form-entrega">
+        <h3>Seus dados</h3>
+        <input name="nome" placeholder="Nome completo" autocomplete="name" required>
+        <input name="email" type="email" placeholder="E-mail" autocomplete="email" required>
+        <input name="telefone" type="tel" placeholder="Telefone / WhatsApp (opcional)" autocomplete="tel">
+
+        <h3>Endereço de entrega</h3>
+        <input name="cep" placeholder="CEP" inputmode="numeric" autocomplete="postal-code"
+               data-mascara="cep" pattern="\d{5}-?\d{3}" title="CEP com 8 dígitos" required>
+        <input name="rua" placeholder="Rua" autocomplete="address-line1" required>
+        <div class="grid2">
+          <input name="numero" placeholder="Número" required>
+          <input name="complemento" placeholder="Complemento">
+        </div>
+        <input name="bairro" placeholder="Bairro" required>
+        <div class="grid2">
+          <input name="cidade" placeholder="Cidade" required>
+          <input name="uf" placeholder="UF" data-mascara="uf" pattern="[A-Za-z]{2}" required>
+        </div>
+
+        <button class="btn" type="submit">Ir para o pagamento</button>
+        <button class="btn-link" type="button" data-acao="ir-carrinho">← Voltar ao carrinho</button>
+      </form>
+    </section>
+
+    <!-- Etapa 3: pagamento -->
+    <section class="painel" data-painel="pagamento" hidden>
+      <form class="painel" id="form-pagamento">
+        <h3>Como você prefere pagar?</h3>
+
+        <p class="small erro" id="aviso-checkout" role="status" hidden>
+          A finalização está temporariamente indisponível enquanto a loja configura um pagamento seguro.
+        </p>
+
+        <div class="metodos" id="metodos-pagamento">
+          <label class="metodo">
+            <input type="radio" name="forma" value="PIX" checked>
+            <span><b>Pix</b><small class="small" id="legenda-pix">Aprovação na hora</small></span>
+          </label>
+          <label class="metodo">
+            <input type="radio" name="forma" value="CARTAO">
+            <span><b>Cartão de crédito</b><small class="small" id="legenda-cartao"></small></span>
+          </label>
+        </div>
+
+        <fieldset class="cartao" id="campos-cartao" disabled>
+          <input name="cartao-numero" placeholder="Número do cartão" inputmode="numeric"
+                 autocomplete="cc-number" data-mascara="cartao" required>
+          <input name="cartao-nome" placeholder="Nome impresso no cartão" autocomplete="cc-name" required>
+          <div class="grid2">
+            <input name="cartao-validade" placeholder="MM/AA" inputmode="numeric"
+                   autocomplete="cc-exp" data-mascara="validade" pattern="\d{2}/\d{2}" required>
+            <input name="cartao-cvv" placeholder="CVV" inputmode="numeric"
+                   autocomplete="cc-csc" data-mascara="cvv" pattern="\d{3,4}" required>
+          </div>
+          <select id="parcelas" name="parcelas" aria-label="Parcelas"></select>
+        </fieldset>
+
+        <dl class="resumo" id="resumo-pagamento"></dl>
+
+        <button class="btn" type="submit" id="btn-pagar">Gerar código Pix</button>
+        <button class="btn-link" type="button" data-acao="ir-entrega">← Voltar à entrega</button>
+        <p class="small erro msg" id="msg-pagamento" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- Pix gerado -->
+    <section class="painel pix" data-painel="pix" hidden>
+      <p>Pedido <b>#<span id="pix-pedido"></span></b> · <b id="pix-valor"></b></p>
+      <div class="pix-qr" id="pix-qr"></div>
+      <p class="small">Escaneie o QR Code ou use o Pix copia e cola:</p>
+      <textarea id="pix-codigo" readonly aria-label="Código Pix copia e cola"></textarea>
+      <button class="btn" data-acao="copiar-pix" id="btn-copiar">Copiar código Pix</button>
+      <button class="btn-sec" data-acao="simular-pix" id="btn-simular-pix" hidden>
+        Já paguei (simulação)
+      </button>
+      <p class="small" id="pix-aviso"></p>
+      <p class="small erro msg" id="msg-pix" role="alert"></p>
+      <button class="btn-link" data-acao="voltar-loja">Voltar à loja</button>
+    </section>
+
+    <!-- Confirmação -->
+    <section class="painel sucesso" data-painel="sucesso" hidden>
+      <div class="icone">✅</div>
+      <h3>Pagamento confirmado!</h3>
+      <p id="sucesso-texto"></p>
+      <button class="btn" data-acao="voltar-loja">Continuar comprando</button>
+    </section>
+
+  </aside>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

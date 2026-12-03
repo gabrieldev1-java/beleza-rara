@@ -1,0 +1,29 @@
+body { font-family: system-ui, sans-serif; }
+
+header {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--bd);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+h1 { font-size: 1.1rem; color: var(--ac); margin: 0 auto 0 0; }
+main { padding: 20px; max-width: 900px; margin: auto; }
+
+header input { width: auto; }
+header button {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--bd);
+  background: var(--card);
+}
+header button.on { background: var(--ac); color: var(--ac-tx); border-color: var(--ac); }
+
+.tabela { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+th, td { padding: 9px; border-bottom: 1px solid var(--bd); text-align: left; }
+td input, td select { width: auto; padding: 6px 10px; }
+.input-estoque { width: 80px; }
+.baixo { color: var(--erro); font-weight: bold; }
