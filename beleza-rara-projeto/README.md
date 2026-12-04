@@ -69,7 +69,7 @@ O site é publicado como conteúdo estático e a API roda em uma Netlify Functio
 1. Crie uma base de dados chamada `beleza_rara` no seu provedor MySQL e importe `database/beleza_rara.sql` com essa base selecionada. O arquivo cria as tabelas e insere os produtos de exemplo.
 2. Envie este projeto para um repositório Git e conecte-o ao Netlify. O arquivo `netlify.toml` já define `public` como pasta publicada, `netlify/functions` como pasta das funções e encaminha `/api/*` para a API.
 3. No Netlify, cadastre para o escopo **Functions** `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME`, `DB_SSL=true` e um `ADMIN_TOKEN` aleatório com pelo menos 32 caracteres. Use uma conta MySQL exclusiva para a loja, sem privilégios de administrador. Use também `PIX_CHAVE`, `PIX_NOME` e `PIX_CIDADE` se for configurar o Pix.
-4. Em produção, a aprovação simulada é sempre desativada. Como ainda não há gateway real integrado, o checkout fica bloqueado até essa integração ser feita; o site continua exibindo o catálogo.
+4. Em produção, o checkout fica bloqueado por padrão. Para uma demonstração temporária, cadastre PAGAMENTO_TESTE_EM_PRODUCAO=true na Netlify e publique novamente. Pix e cartão serão apenas simulados: o QR usa uma chave fictícia, não ocorre cobrança e o estoque não é reduzido. Os pedidos de teste ficam salvos no painel como pagos; remova a variável depois do teste. Não use dados reais de cartão nem pague o QR.
 5. Faça o deploy. O Netlify não executa a criação das tabelas nem os dados de exemplo automaticamente; importe o SQL antes de publicar.
 
 Não envie o arquivo `.env` ao repositório. No Netlify, configure os mesmos valores pela área de variáveis de ambiente e faça um novo deploy após alterá-los.
@@ -88,7 +88,8 @@ Não envie o arquivo `.env` ao repositório. No Netlify, configure os mesmos val
 | `PIX_CHAVE` | Sua chave Pix (e-mail, CPF/CNPJ, telefone ou chave aleatória). Também aceita o código "copia e cola" completo, do qual o sistema extrai chave, nome e cidade. | (vazia = QR de demonstração) |
 | `PIX_NOME` | Nome do recebedor no Pix | `Beleza Rara Cosmeticos` |
 | `PIX_CIDADE` | Cidade do recebedor no Pix | `Recife` |
-| `PAGAMENTO_SIMULADO` | Ativa simulação apenas fora de produção; em produção o checkout fica bloqueado até integrar um gateway | `true` local |
+| `PAGAMENTO_SIMULADO` | Ativa simulação apenas fora de produção | `true` local |
+| `PAGAMENTO_TESTE_EM_PRODUCAO` | Libera temporariamente o checkout simulado em produção; não processa pagamentos reais | `false` |
 | `PORT` | Porta do servidor | `3000` |
 
 Depois de alterar o `.env`, reinicie o servidor.

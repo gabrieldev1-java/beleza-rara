@@ -89,7 +89,14 @@ function atualizarPagamento() {
   const cartao = forma === 'CARTAO';
   const campos = $('#campos-cartao');
 
-  $('#aviso-checkout').hidden = checkoutDisponivel;
+  const aviso = $('#aviso-checkout');
+  if (estado.config.pagamentoSimulado) {
+    aviso.textContent = 'MODO DE TESTE: nenhuma cobrança será feita. Use apenas dados fictícios. Não pague o QR Pix. Para cartão, use 4111 1111 1111 1111, nome TESTE, validade 12/30 e CVV 123. Os pedidos de teste ficam registrados como pagos no painel, mas não reduzem o estoque.';
+    aviso.hidden = false;
+  } else {
+    aviso.textContent = 'A finalização está temporariamente indisponível enquanto a loja configura um pagamento seguro.';
+    aviso.hidden = checkoutDisponivel;
+  }
   $('#metodos-pagamento').hidden = !checkoutDisponivel;
   campos.hidden = !checkoutDisponivel;
   $('#btn-pagar').disabled = !checkoutDisponivel;
@@ -213,9 +220,11 @@ async function mostrarPix(pedido) {
   $('#pix-codigo').value = pix.codigo;
   $('#msg-pix').textContent = '';
   $('#btn-simular-pix').hidden = !estado.config.pagamentoSimulado;
-  $('#pix-aviso').textContent = pix.chaveConfigurada
-    ? 'Assim que o pagamento for identificado, seu pedido segue para separação.'
-    : 'Modo demonstração: este código não usa uma chave Pix real (defina PIX_CHAVE no .env).';
+  $('#pix-aviso').textContent = estado.config.pagamentoSimulado
+    ? 'MODO DE TESTE: este QR é fictício. Não transfira dinheiro; nenhum pagamento será recebido.'
+    : pix.chaveConfigurada
+      ? 'Assim que o pagamento for identificado, seu pedido segue para separação.'
+      : 'Modo demonstração: este código não usa uma chave Pix real (defina PIX_CHAVE no .env).';
 
   irPara('pix');
 }
@@ -245,6 +254,13 @@ export async function simularPix() {
 }
 
 function mostrarSucesso({ pedido }) {
+  if (estado.config.pagamentoSimulado) {
+    $('.sucesso h3').textContent = 'Teste de pagamento concluído';
+    $('#sucesso-texto').textContent = 'Pedido #' + pedido + ' foi aprovado apenas na simulação. Nenhum valor foi cobrado.';
+    irPara('sucesso');
+    return;
+  }
+
   $('#sucesso-texto').textContent = `Pedido #${pedido} confirmado. Obrigada pela compra!`;
   irPara('sucesso');
 }

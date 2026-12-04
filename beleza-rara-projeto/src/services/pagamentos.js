@@ -117,7 +117,9 @@ async function gerarPix(pedidoId) {
 
   const codigo = gerarBrCode({
     ...config.pix,
-    chave: config.pix.chave || CHAVE_DEMONSTRACAO,
+    chave: config.pagamentoSimulado
+      ? CHAVE_DEMONSTRACAO
+      : config.pix.chave || CHAVE_DEMONSTRACAO,
     valor,
     txid: `BR${pedido.id}`
   });
@@ -126,7 +128,7 @@ async function gerarPix(pedidoId) {
     codigo,
     valor,
     qrSvg: await QRCode.toString(codigo, { type: 'svg', margin: 1 }),
-    chaveConfigurada: Boolean(config.pix.chave)
+    chaveConfigurada: !config.pagamentoSimulado && Boolean(config.pix.chave)
   };
 }
 

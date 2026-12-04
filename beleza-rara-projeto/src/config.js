@@ -19,7 +19,11 @@ if (emProducao) {
   }
 }
 
-const pagamentoSimulado = !emProducao && process.env.PAGAMENTO_SIMULADO !== 'false';
+// Produção permanece bloqueada por padrão. A simulação só fica pública quando
+// habilitada explicitamente para um teste temporário no ambiente da Netlify.
+const pagamentoSimulado = emProducao
+  ? process.env.PAGAMENTO_TESTE_EM_PRODUCAO === 'true'
+  : process.env.PAGAMENTO_SIMULADO !== 'false';
 
 module.exports = {
   porta: Number(process.env.PORT) || 3000,

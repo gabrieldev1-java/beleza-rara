@@ -1,5 +1,5 @@
 const { transacao } = require('../db');
-const { loja, checkoutDisponivel } = require('../config');
+const { loja, checkoutDisponivel, pagamentoSimulado } = require('../config');
 const { ErroNegocio } = require('../utils/erros');
 const { buscarValido } = require('./cupons');
 const { validarCartao, autorizarCartao, marcarComoPago } = require('./pagamentos');
@@ -140,7 +140,7 @@ async function salvarEndereco(con, clienteId, e) {
   return novo.insertId;
 }
 
-// Trava as variações, confere o estoque e já o debita.
+// Trava as variações, confere o estoque e só o debita em pedidos reais.
 async function reservarEstoque(con, quantidades) {
   const linhas = [];
   let subtotal = 0;
@@ -162,10 +162,12 @@ async function reservarEstoque(con, quantidades) {
     subtotal += preco * quantidade;
     linhas.push({ variacaoId, quantidade, preco });
 
-    await con.query('UPDATE variacao SET estoque = estoque - ? WHERE id = ?', [
-      quantidade,
-      variacaoId
-    ]);
+    if (!pagamentoSimulado) {
+      await con.query('UPDATE variacao SET estoque = estoque - ? WHERE id = ?', [
+        quantidade,
+        variacaoId
+      ]);
+    }
   }
 
   return { linhas, subtotal: arredondar(subtotal) };
