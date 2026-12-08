@@ -4,3 +4,28 @@ node_modules
 !.env.example
 .netlify
 npm-debug.log*
+
+# Saídas locais de build e cobertura
+dist/
+build/
+coverage/
+
+# Arquivos do sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs e arquivos temporários
+*.log
+*.tmp
+*.bak
+
+# Bancos locais e dumps com dados reais (o schema versionado fica em database/)
+*.sqlite
+*.sqlite3
+*.db
+database/dumps/
+database/backups/
